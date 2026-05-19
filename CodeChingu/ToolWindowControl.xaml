@@ -1,0 +1,328 @@
+﻿<UserControl x:Class="CodeChingu.ToolWindowControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="720"
+             d:DesignWidth="860"
+             Name="ToolWindow"
+             Loaded="ToolWindowControl_Loaded"
+             Unloaded="ToolWindowControl_Unloaded">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#252526"/>
+        <SolidColorBrush x:Key="ForegroundBrush" Color="#C9C9C9"/>
+        <SolidColorBrush x:Key="SubtleForegroundBrush" Color="#9B9B9B"/>
+        <SolidColorBrush x:Key="CurrentFileBrush" Color="#4FC1FF"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#2D2D30"/>
+        <SolidColorBrush x:Key="BorderBrushColor" Color="#3F3F46"/>
+        <SolidColorBrush x:Key="InputBrush" Color="#1E1E1E"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushColor}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource ForegroundBrush}"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushColor}"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushColor}"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="DropDownToggle"
+                                          Focusable="False"
+                                          ClickMode="Press"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent"
+                                                BorderThickness="0">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                                <Border x:Name="ComboBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="2"
+                                        TextElement.Foreground="{TemplateBinding Foreground}">
+                                    <Grid>
+                                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                          VerticalAlignment="Center"
+                                                          HorizontalAlignment="Left"
+                                                          Content="{TemplateBinding SelectionBoxItem}"
+                                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+                                        <Path Width="10"
+                                              Height="6"
+                                              HorizontalAlignment="Right"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,8,0"
+                                              Fill="{StaticResource ForegroundBrush}"
+                                              Data="M 0 0 L 10 0 L 5 6 Z"/>
+                                    </Grid>
+                                </Border>
+                            </ToggleButton>
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   PopupAnimation="Slide">
+                                <Border Background="{StaticResource InputBrush}"
+                                        BorderBrush="{StaticResource BorderBrushColor}"
+                                        BorderThickness="1"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer Margin="4"
+                                                  SnapsToDevicePixels="True">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ComboBorder" Property="BorderBrush" Value="{StaticResource CurrentFileBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ComboBorder" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBox">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrushColor}"/>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="{StaticResource InputBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="8,4">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource PanelBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource PanelBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource WindowBackgroundBrush}"
+          Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="80"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrushColor}"
+                            BorderThickness="1"
+                            Padding="10"
+                            Margin="0,0,0,4">
+                        <StackPanel>
+                            <TextBlock Text="Current Context" FontWeight="Bold" FontSize="12"/>
+                            <TextBlock x:Name="FileNameText"
+                                       Text="No file open"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource CurrentFileBrush}"
+                                       Margin="0,4,0,0"/>
+                            <TextBlock x:Name="LanguageText" Text="Language: unknown" FontSize="10" Foreground="{StaticResource SubtleForegroundBrush}" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="SelectionInfoText" Text="Selection: none" FontSize="10" Foreground="{StaticResource SubtleForegroundBrush}" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="ProviderInfoText" Text="Provider: unknown" FontSize="10" Foreground="{StaticResource SubtleForegroundBrush}" Margin="0,6,0,0"/>
+                            <TextBlock x:Name="ModelInfoText" Text="Model: unknown" FontSize="10" Foreground="{StaticResource SubtleForegroundBrush}" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="CodeSearchStatusText" Text="Codebase: ready" FontSize="10" Foreground="{StaticResource SubtleForegroundBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrushColor}"
+                            BorderThickness="1"
+                            Margin="0,0,0,4"
+                            Padding="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <DockPanel Grid.Row="0"
+                                       Margin="0,0,0,8">
+                                <TextBlock Text="Pinned Context"
+                                           FontWeight="Bold"
+                                           FontSize="12"
+                                           VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <StackPanel Grid.Row="1"
+                                        Orientation="Horizontal"
+                                        Margin="0,0,0,8">
+                                <Button x:Name="AddSelectionContextButton"
+                                        Content="Add Selection"
+                                        Margin="0,0,8,0"
+                                        Click="AddSelectionContextButton_Click"/>
+                                <Button x:Name="AddFileContextButton"
+                                        Content="Add File"
+                                        Margin="0,0,8,0"
+                                        Click="AddFileContextButton_Click"/>
+                                <Button x:Name="RemoveContextButton"
+                                        Content="Remove Context"
+                                        Margin="0,0,8,0"
+                                        Click="RemoveContextButton_Click"/>
+                                <Button x:Name="ClearContextButton"
+                                        Content="Clear Context"
+                                        Click="ClearContextButton_Click"/>
+                            </StackPanel>
+
+                            <ListBox x:Name="PinnedContextListBox"
+                                     Grid.Row="2"
+                                     Height="60"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2"
+                            Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrushColor}"
+                            BorderThickness="1"
+                            Margin="0,4,0,4">
+                        <ScrollViewer x:Name="ResponseScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <TextBox x:Name="ResponseTextBox"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     IsReadOnly="True"
+                                     FontFamily="Consolas"
+                                     FontSize="12"
+                                     Background="{StaticResource PanelBrush}"
+                                     BorderThickness="0"
+                                     Padding="10"
+                                     Text="CodeChingu ready. Ask a question, start a new chat, or pin context from the editor."/>
+                        </ScrollViewer>
+                    </Border>
+
+                    <TextBlock x:Name="ProgressLabel"
+                               Grid.Row="3"
+                               Margin="4,2,4,2"
+                               FontSize="11"
+                               Foreground="{StaticResource SubtleForegroundBrush}"
+                               Text="Ready"
+                               TextTrimming="CharacterEllipsis"/>
+
+                    <Border Grid.Row="4"
+                            Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrushColor}"
+                            BorderThickness="1"
+                            Margin="0,4,0,0"
+                            Padding="8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Left">
+                                    <TextBlock Text="Mode"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,6,0"/>
+                                    <ComboBox x:Name="RequestModeComboBox"
+                                              Width="100"
+                                              SelectionChanged="SessionOptions_Changed"/>
+                                    <TextBlock Text="Reasoning"
+                                               VerticalAlignment="Center"
+                                               Margin="12,0,6,0"/>
+                                    <ComboBox x:Name="ReasoningComboBox"
+                                              Width="110"
+                                              SelectionChanged="SessionOptions_Changed"/>
+                                </StackPanel>
+                                <Button x:Name="NewChatButton"
+                                        HorizontalAlignment="Right"
+                                        Width="80"
+                                        Height="26"
+                                        Content="New Chat"
+                                        Click="NewChatButton_Click"/>
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="PromptTextBox"
+                                         Grid.Column="0"
+                                         Margin="0,0,8,0"
+                                         FontSize="14"
+                                         Height="30"
+                                         AcceptsReturn="False"
+                                         TextWrapping="Wrap"
+                                         InputMethod.IsInputMethodEnabled="True"
+                                         InputMethod.PreferredImeState="On"
+                                         TextChanged="PromptTextBox_TextChanged"
+                                         KeyDown="PromptTextBox_KeyDown"/>
+                                <Button x:Name="SendButton"
+                                        Grid.Column="1"
+                                        Width="64"
+                                        Height="30"
+                                        VerticalAlignment="Bottom"
+                                        Content="Send"
+                                        Click="SendButton_Click"/>
+                            </Grid>
+
+                            <ListBox x:Name="SessionsListBox"
+                                     Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,61 @@
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+[Ll]ogs/
+
+## Build outputs
+[Bb]in/
+[Oo]bj/
+*.vsix
+*.pkgdef
+*.pdb
+*.pdb.srcs
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww]in32/
+[Aa]RM/
+[Aa]RM64/
+
+## Generated files
+*.g.cs
+*.g.i.cs
+*.baml
+*.cto
+*.cache
+*.tlog
+*.resources
+*.FileListAbsolute.txt
+*.Up2Date
+*.CoreCompileInputs.cache
+*.AssemblyReference.cache
+*.GenerateResource.cache
+*.latest.pkgdef
+_EmptyResource.resources
+_EmptyResource.resources.original
+
+## NuGet
+packages/
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+*.nuget.dgspec.json
+
+## User tool configs
+.kernforge/
+.vscode/
+
+## OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h"/>
+  <Extern href="vsshlids.h"/>
+
+  <Commands package="guidCodeChinguPackage">
+    <Groups>
+      <Group guid="guidCodeChinguPackageCmdSet" id="MyMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidCodeChinguPackageCmdSet" id="cmdidCodeChingu" priority="0x0100" type="Button">
+        <Parent guid="guidCodeChinguPackageCmdSet" id="MyMenuGroup" />
+        <Strings>
+          <ButtonText>CodeChingu</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="guidCodeChinguPackageCmdSet" id="cmdidCodeChinguSettings" priority="0x0101" type="Button">
+        <Parent guid="guidCodeChinguPackageCmdSet" id="MyMenuGroup" />
+        <Strings>
+          <ButtonText>CodeChingu Settings...</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidCodeChinguPackage" value="{00dbb52c-eab3-437a-8a51-f73da7cb67bd}" />
+    <GuidSymbol name="guidCodeChinguPackageCmdSet" value="{5a7d8e1c-5c4a-4b8f-9a7d-1b5c4a4b8f9a}">
+      <IDSymbol name="MyMenuGroup" value="0x1010" />
+      <IDSymbol name="cmdidCodeChingu" value="0x0100" />
+      <IDSymbol name="cmdidCodeChinguSettings" value="0x0101" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>
