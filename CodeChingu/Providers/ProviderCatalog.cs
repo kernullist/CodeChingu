@@ -79,6 +79,13 @@ namespace CodeChingu.Providers
                     "gemini-2.5-pro",
                     "gemini-2.0-flash"),
                 new ProviderDefinition(
+                    ProviderKind.DeepSeek,
+                    "DeepSeek",
+                    "https://api.deepseek.com/v1",
+                    "deepseek-chat",
+                    "deepseek-chat",
+                    "deepseek-reasoner"),
+                new ProviderDefinition(
                     ProviderKind.Ollama,
                     "Ollama",
                     "http://localhost:11434/api",

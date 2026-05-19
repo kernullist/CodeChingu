@@ -5,7 +5,7 @@ directly inside the IDE.
 
 ## Features
 
-- **Multi-provider AI** -- OpenAI, Anthropic Claude, Google Gemini, Ollama (local)
+- **Multi-provider AI** -- OpenAI, OpenRouter, Anthropic Claude, Google Gemini, Ollama, DeepSeek, and OpenAI-compatible endpoints
 - **Chat-based code editing** -- request changes, preview diffs, apply with one click
 - **Editor context** -- automatically includes active file, selection, and cursor position
 - **Git diff awareness** -- sends current working-tree diff as context for targeted edits
@@ -39,6 +39,7 @@ The output VSIX is written to `CodeChingu\bin\Release\CodeChingu_v1.0.vsix`.
 | OpenRouter (Free)  | Yes              |
 | Anthropic          | Yes              |
 | Google Gemini      | Yes              |
+| DeepSeek           | Yes              |
 | Ollama             | No (local)       |
 | OpenAI-compatible  | Optional         |
 

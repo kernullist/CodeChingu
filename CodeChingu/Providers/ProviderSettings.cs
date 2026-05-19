@@ -14,6 +14,7 @@ namespace CodeChingu.Providers
         Anthropic,
         Gemini,
         Ollama,
+        DeepSeek,
         OpenAICompatible
     }
 

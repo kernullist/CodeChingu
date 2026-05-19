@@ -21,6 +21,7 @@ namespace CodeChingu.Providers
                 ProviderKind.OpenRouterFree => new OpenAIProvider(settings),
                 ProviderKind.Ollama => new OllamaProvider(settings),
                 ProviderKind.OpenAICompatible => new OpenAIProvider(settings),
+                ProviderKind.DeepSeek => new OpenAIProvider(settings),
                 ProviderKind.Anthropic => new AnthropicProvider(settings),
                 ProviderKind.Gemini => new GeminiProvider(settings),
                 _ => new OpenAIProvider(settings)
